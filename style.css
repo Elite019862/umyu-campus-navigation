@@ -1,0 +1,557 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #1e293b;
+}
+
+/* Navigation */
+header {
+    background: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.navbar {
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar h2 {
+    font-size: 22px;
+    color: #14532d;
+}
+
+.navbar ul {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #475569;
+    font-size: 14px;
+}
+
+.navbar a:hover {
+    color: #166534;
+}
+
+/* Hero */
+.hero {
+    padding: 55px 6% 30px;
+}
+
+.hero h1 {
+    font-size: 36px;
+    margin-bottom: 12px;
+    color: #142d20;
+}
+
+.hero p {
+    color: #64748b;
+    font-size: 16px;
+    margin-bottom: 22px;
+}
+
+/* Search */
+.search-box {
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+    display: flex;
+    gap: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid #dbe3ea;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+}
+
+.search-box input:focus {
+    border-color: #166534;
+}
+
+button {
+    background: #166534;
+    color: white;
+    border: none;
+    padding: 14px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #14532d;
+}
+
+/* Destinations */
+.destinations,
+.map-section {
+    padding: 25px 6%;
+}
+
+.destinations h2,
+.map-section h2 {
+    font-size: 21px;
+    margin-bottom: 18px;
+}
+
+.destination-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.destination-card {
+    background: white;
+    padding: 23px;
+    border-radius: 12px;
+    border: 1px solid #e8edf2;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.destination-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.08);
+}
+
+.destination-card h3 {
+    font-size: 16px;
+    margin-bottom: 9px;
+}
+
+.destination-card p {
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* Map */
+#campusMap {
+    width: 100%;
+    height: 420px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    z-index: 1;
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+    .navbar ul {
+        gap: 12px;
+    }
+
+    .destination-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    .search-box button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 450px) {
+    .navbar {
+        padding: 16px 5%;
+    }
+
+    .navbar ul {
+        display: none;
+    }
+
+    .hero,
+    .destinations,
+    .map-section {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .destination-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #campusMap {
+        height: 320px;
+    }
+}
+/* Google Maps-style campus place labels */
+
+.campus-place-marker {
+    background: transparent;
+    border: none;
+}
+
+.campus-place-label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    transform: translateY(-50%);
+}
+
+.campus-place-dot {
+    width: 11px;
+    height: 11px;
+    min-width: 11px;
+    background: #4285F4;
+    border: 2px solid white;
+    border-radius: 50%;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.campus-place-name {
+    color: #202124;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 3px 6px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.hide-place-labels .campus-place-name {
+    display: none;
+}
+/* Destination search dropdown */
+#searchResults {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+.search-box {
+    position: relative;
+}
+
+.search-result-item {
+    padding: 12px;
+    cursor: pointer;
+    color: #333;
+    border-bottom: 1px solid #eee;
+}
+
+.search-result-item:hover {
+    background: #f1f5f9;
+}
+/* Walking directions panel */
+.directions-panel {
+    background: white;
+    padding: 18px;
+    margin-top: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.directions-panel h3 {
+    margin-top: 0;
+    color: #166534;
+}
+
+.direction-step {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 5px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.direction-step strong {
+    color: #333;
+    font-size: 14px;
+}
+
+.direction-step span {
+    color: #64748b;
+    font-size: 13px;
+    white-space: nowrap;
+}
+/* Google Maps-style navigation layout */
+.navigation-layout {
+    display: flex;
+    gap: 15px;
+    align-items: stretch;
+    width: 100%;
+}
+
+.navigation-layout .directions-panel {
+    width: 320px;
+    min-width: 320px;
+    max-height: 600px;
+    overflow-y: auto;
+    margin-top: 0;
+}
+
+.map-container {
+    flex: 1;
+    min-width: 0;
+}
+
+.map-container #campusMap {
+    height: 600px;
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+    .navigation-layout {
+        flex-direction: column;
+    }
+
+    .navigation-layout .directions-panel {
+        width: 100%;
+        min-width: 0;
+        max-height: 300px;
+    }
+
+    .map-container #campusMap {
+        height: 450px;
+    }
+}
+#arrivalMessage {
+    font-weight: bold;
+    margin-top: 12px;
+    color: #166534;
+    font-size: 15px;
+}
+
+
+/* ===== NAVIGATION INTERFACE REDESIGN ===== */
+
+.navigation-layout {
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    gap: 22px;
+    align-items: stretch;
+    width: 100%;
+    margin-top: 25px;
+}
+
+.directions-panel {
+    background: #ffffff;
+    padding: 24px;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    margin: 0;
+    min-width: 0;
+}
+
+.directions-panel h3 {
+    color: #166534;
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0 0 20px;
+}
+
+#navigationSummary {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+#destinationName {
+    font-size: 16px;
+    color: #0f172a;
+    margin: 0 0 12px;
+}
+
+#navigationSummary p {
+    color: #64748b;
+    font-size: 13px;
+    margin: 8px 0;
+}
+
+#navigationSummary strong {
+    color: #0f172a;
+}
+
+#arrivalMessage {
+    color: #15803d;
+    font-weight: 700;
+}
+
+#stopNavigationButton,
+#voiceNavigationButton {
+    width: 100%;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 9px;
+    margin: 5px 0;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#stopNavigationButton {
+    background: #dc2626;
+    color: white;
+}
+
+#stopNavigationButton:hover {
+    background: #b91c1c;
+}
+
+#voiceNavigationButton {
+    background: #166534;
+    color: white;
+}
+
+#voiceNavigationButton:hover {
+    background: #14532d;
+}
+
+#directionsList {
+    margin-top: 18px;
+}
+
+.direction-step {
+    padding: 15px 5px;
+    border-bottom: 1px solid #e5e7eb;
+    gap: 12px;
+}
+
+.direction-step strong {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.direction-step span {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.map-container {
+    min-width: 0;
+}
+
+.map-container h2 {
+    font-size: 21px;
+    color: #0f172a;
+    margin: 0 0 14px;
+}
+
+.map-container #campusMap {
+    width: 100%;
+    height: 650px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+}
+
+/* Search controls */
+.search-box {
+    background: white;
+    padding: 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    gap: 10px;
+}
+
+.search-box input {
+    border: 1px solid #dbe2ea;
+    border-radius: 9px;
+    padding: 13px 15px;
+    font-size: 14px;
+}
+
+.search-box button {
+    border: none;
+    border-radius: 9px;
+    padding: 12px 18px;
+    background: #166534;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.search-box button:hover {
+    background: #14532d;
+}
+
+/* Mobile layout */
+@media (max-width: 850px) {
+    .navigation-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .directions-panel {
+        order: 2;
+    }
+
+    .map-container {
+        order: 1;
+    }
+
+    .map-container #campusMap {
+        height: 450px;
+    }
+}
+/* Directional user location arrow */
+.user-location-marker {
+    background: transparent;
+    border: none;
+}
+
+.user-location-arrow {
+    color: #1a73e8;
+    font-size: 30px;
+    font-weight: bold;
+    text-shadow:
+        -2px -2px white,
+        2px -2px white,
+        -2px 2px white,
+        2px 2px white,
+        0 0 6px rgba(0, 0, 0, 0.5);
+    line-height: 32px;
+    text-align: center;
+}
+.user-location-marker {
+    background: transparent;
+    border: none;
+}
+
+.user-location-arrow {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform-origin: center;
+}

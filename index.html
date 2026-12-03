@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UMYU Campus Navigator</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <h2>UMYU Navigator</h2>
+
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#destinations">Destinations</a></li>
+                <li><a href="#map">Campus Map</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Explore UMYU Campus</h1>
+            <p>Find your way around Umaru Musa Yar'adua University.</p>
+
+            <div class="search-box">
+                <input
+                    type="text"
+                    id="destinationSearch"
+                    placeholder="Search for a destination..."
+                >
+             <div id="searchResults"></div>
+<button id="searchButton">Search</button>
+<button id="locationButton">My Location</button>
+<button id="navigateButton">Navigate</button>
+            </div>
+        </section>
+
+    
+
+       <section id="map" class="map-section">
+
+    <div class="navigation-layout">
+
+        <div id="directionsPanel" class="directions-panel">
+            <h3>Walking Directions</h3>
+            <div id="navigationSummary">
+    <h4 id="destinationName">No destination selected</h4>
+    <p>Distance remaining: <strong id="remainingDistance">--</strong></p>
+    <p>Estimated time: <strong id="remainingTime">--</strong></p>
+    <p id="arrivalMessage"></p>
+</div>
+<button id="stopNavigationButton" hidden>Stop Navigation</button>
+<button id="voiceNavigationButton">Enable Voice Navigation</button>
+            <div id="directionsList">
+                <p>Search for a destination and tap Navigate to see directions.</p>
+            </div>
+        </div>
+
+        <div class="map-container">
+            <h2>Campus Map</h2>
+            <div id="campusMap" class="map-placeholder"></div>
+        </div>
+
+    </div>
+
+</section>
+    </main>
+
+  <!-- Leaflet Map JavaScript -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<!-- Map Rotation Plugin -->
+<script src="https://unpkg.com/@tomickigrzegorz/leaflet-rotate/dist/leaflet-rotate.umd.min.js"></script>
+
+<!-- Campus Navigation JavaScript -->
+<script src="app.js"></script>
